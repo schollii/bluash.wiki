@@ -1,0 +1,148 @@
+First the basics, strings subs, pattern matching, commands.
+
+# Basics
+
+Basic functionality: 
+
+    > require('bluash') -- lua-based shell environment
+
+Will provide bluash.os, bluash.fs, bluash.io, etc. These can also be "merged" into global env: 
+
+    > bluash.install_global()
+
+Shell creates the 'script' struct, containing:
+
+    script.args -- table of args given to script
+    script.name -- arg[0] ie name of script
+    script.workdir -- cwd for script
+    script.path -- path to where script located
+    script.stdout
+    script.stdin
+    script.stderr
+
+No need for echo, use print() function instead.
+To print tables use pprint; items on separate lines
+and table (array) of tables (arrays) as a traditional table
+
+    > pprint (123, 456, 789)
+    1: 123
+    2: 456
+    3: 789
+
+    > pprint {a=1, b=2, c=4}
+    a: 1
+    b: 2
+    c: 4
+
+    > tt = {
+        {123, 'abc'}, 
+        {456, 'def'}, 
+        {789, 'ghi'},
+        }
+    > printFormat = {
+        formats=('{-10}', '{=15}'), 
+        headers=('header1', 'header2'), 
+        index=true }
+    > pprint (tt, printFormat)
+       header1  header2
+    1: 123        abc
+    2: 456        def
+    3: 789        ghi
+
+Use Lua's builtin var assignment to get cmd line args:
+
+    configName, yourName = unpack(script.args)
+
+Premature exit has to use "return" for now (could create an exit() function via C extension?):
+
+    if configName == nil then 
+        error("missing args")
+        return
+    end
+
+Iterations are a pain in Windows command shells; not so in Lua. Find item in a table; 'Values' is a Lua class: 
+
+    found = nil
+    for ii in Values('debug', 'release', 'none') do
+        if configName == ii then 
+            found='hello'
+            break 
+        end
+    end
+
+'Values' could be a functor: an object with methods, and a 'call' method which returns iterator as above, 
+thus allowing:
+
+    > key = Values('debug', 'release', 'none'):find(configName)
+    > print('Item was at index=' .. key)
+    2
+
+Another option; is this better? (but rather not have too many global functions)
+
+    key = find(configName, {'debug', 'release', 'none'))
+
+In many cases what we want is to do something on all items of a table that
+satisfy some condition until some other condition occurs. Generically: 
+
+    foreach(tableRef, itemAction, filter, untilCondition)
+
+For instance 
+
+    foreach((1,2,3,4,5,6,7,8,9), print, 
+        function (ii) return ii % 2 == 0 end, 
+        function (ii) return ii < 7 end
+        )
+    
+or
+
+    Values(1,2,3,4,5,6,7,8,9):foreach(
+        print, 
+        function (ii) return ii % 2 == 0 end, 
+        function (ii) return ii < 7 end
+        )
+    
+# String substitutions
+
+String substitutions are essential, must have easy way to put data into 
+file names, command lines args, etc to be given to OS commands. The string type provide a % (__mod) operation which
+using a "dictionary" table would allow to express the following: 
+
+    mycmdStr = 'your_batch.exe /n {CONFIG} /m {USERNAME}' % {CONFIG=configName, USERNAME=yourName}
+
+A shorter form, but have to count args so not as clear
+
+    mycmdStr = 'your_batch.exe /n {1} /m {2}' % {configName, yourName}
+
+Shorter still, but reader must count # args:
+
+    mycmd = 'your_batch.exe /n {} /m {}' % {configName, yourName}
+
+The modulo operator works with os.EnvVar, fs.Path and strings; can't use > or < because used for string comparison
+
+    list1 = {'{1}\\a\\b', '{2}\\a\\c', '{1}\\b\\d', '{2}\\a\\b'} % Values (a,b,c)
+    list2 = {'{DIR1}\\a\\b', '{DIR2}\\a\\c', '{DIR1}\\b\\d', '{DIR2}\\a\\b'}
+                    % Dict {DIR1='..', DIR2=os.env.SOME_ENV_VAR}
+
+In general: 
+
+    var = string % string => string
+    var = string % table (array or map) => string
+    var = string % List => string
+    var = string % Dict => string
+    var = table % string => table
+    var = table % List => table
+    var = table % Dict => table
+
+# Pattern input
+
+Inverse operation of formatted output is pattern input like string.capture():
+
+    a, b = string.capture(destPath, '(%a)\\(%a)')
+
+or shorter:
+
+    a, b = destPath:capture('(%a)\\(%a)')
+
+The regexp equivalent would be, if such library exists for Lua and is imported:
+
+    a, b = destPath:capturex('([:alpha:])\\([:alpha:])')
