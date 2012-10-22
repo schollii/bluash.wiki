@@ -1,1 +1,28 @@
-Welcome to the bluash wiki!
+Welcome to the bluash (pron. Blue Ash, or b-lua-shell) wiki! This is a very small Open Source project to develop a minimalist Lua-based shell scriping library that can be used instead of of Windows Batch scripting. I.e., a lua module that can be "required" and will provide various Lua "classes" and functions and globals that will make it really easy to do what is excruciatingly painful and annoying in Batch scripting. 
+
+Before deciding to develop bluash, I looked at varoius other options:
+* PowerShell: 
+  * very nice object-oriented shell, 
+  * a huge advancement over Batch, 
+  * but I find the syntax to be still too verbose and clunky with $_ and such, 
+  * and it takes too long to start
+* javascript: 
+  * nice balance between simplicity and power 
+  * but because of its origin as a web browser based language, it is much more cumbersome to make available as a command line tool than it is to install Lua (on Mac and Linux); 
+  * On Windows, WSH (Windows Scripting Host) made it straightforward to use, in principle, but I was never able to make it work, which indicates that WSH is again not as simple as "download and install", the case for Lua. Also WSH is no longer supported
+* Python: 
+  * nice simple syntax, powerful standard library, many platforms
+  * in fact it is comparable in scope of capabilities to PowerShell (especially if combined with a module that interfaces to .NET)
+  * but that slows down startup time, makes installation much bigger
+
+Here are some things I have needed to do with Batch files: 
+* use command line arguments given to script
+* read and write environment variables
+* combine character strings and numbers into other strings 
+* branch on conditions
+* loop over lists of files, extension types, folders, etc
+* various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition, etc
+* start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
+* call "sub procedures"
+
+See the Usage Scenario page for ideas on how Lua could provide lightweight support to make all of the above easy. 
