@@ -25,4 +25,4 @@ Here are some things I have needed to do with Batch files:
 * start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
 * call "sub procedures"
 
-See the Usage Scenario page for ideas on how Lua could provide lightweight support to make all of the above easy. 
+See the [Usage Scenario](Usage-Scenario) page for ideas on how Lua could provide lightweight support to make all of the above easy. 
