@@ -16,6 +16,7 @@ Before deciding to develop bluash, I looked at varoius other options:
   * but that slows down startup time, makes installation much bigger
 
 Here are some things I have needed to do with Batch files: 
+
 1. use command line arguments given to script
 1. read and write environment variables
 1. combine character strings and numbers into other strings 
