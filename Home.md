@@ -16,13 +16,13 @@ Before deciding to develop bluash, I looked at varoius other options:
   * but that slows down startup time, makes installation much bigger
 
 Here are some things I have needed to do with Batch files: 
-* use command line arguments given to script
-* read and write environment variables
-* combine character strings and numbers into other strings 
-* branch on conditions
-* loop over lists of files, extension types, folders, etc
-* various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition, etc
-* start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
-* call "sub procedures"
+1. use command line arguments given to script
+1. read and write environment variables
+1. combine character strings and numbers into other strings 
+1. branch on conditions
+1. loop over lists of files, extension types, folders, etc
+1. various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition, etc
+1. start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
+1. call "sub procedures"
 
 See the [Usage Scenario](Usage-Scenario) page for ideas on how Lua could provide lightweight support to make all of the above easy. 
