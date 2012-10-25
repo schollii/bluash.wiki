@@ -1,4 +1,11 @@
-First the basics, strings subs, pattern matching, commands.
+This page provides examples of shell scripting tasks done with bluash. The categories are broadly: 
+
+* basics: use command line arguments given to script, call "sub procedures", branch on conditions
+* combine character strings and numbers into other strings
+* read and write environment variables
+* loop over lists of files, extension types, folders, etc
+* start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
+* various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
 
 # Basics
 
@@ -22,7 +29,6 @@ Shell creates the 'script' struct, containing:
 
 No need for echo, use print() function instead.
 To print tables use pprint; items on separate lines
-and table (array) of tables (arrays) as a traditional table
 
     > pprint (123, 456, 789)
     1: 123
@@ -33,6 +39,8 @@ and table (array) of tables (arrays) as a traditional table
     a: 1
     b: 2
     c: 4
+
+and table (array) of tables (arrays) as a traditional table
 
     > tt = {
         {123, 'abc'}, 
