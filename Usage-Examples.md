@@ -68,6 +68,15 @@ Premature exit has to use "return" for now (could create an exit() function via 
         return
     end
 
+Procedures are straightforward: 
+
+    function yourProcedure(a,b,c)
+       blabla
+       return answer
+    end
+
+# Looping (Iteration)
+
 Iterations are a pain in Windows command shells; not so in Lua. Find item in a table; 'Values' is a Lua class: 
 
     found = nil
@@ -96,7 +105,7 @@ satisfy some condition until some other condition occurs. Generically:
 
 For instance 
 
-    foreach((1,2,3,4,5,6,7,8,9), print, 
+    foreach({1,2,3,4,5,6,7,8,9}, print, 
         function (ii) return ii % 2 == 0 end, 
         function (ii) return ii < 7 end
         )
