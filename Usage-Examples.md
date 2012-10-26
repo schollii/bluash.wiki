@@ -293,3 +293,16 @@ The return is the stdout and stderr of the process once it has exited
 
     print('stdout: ' .. out)
     print('stderr: ' .. err)
+
+Now for command line args via string substitutions:
+
+    mycmd2 = os.Cmd {'your_batch.exe /n {CONFIG} /m {USERNAME}', path='/a/b/c', workDir='/d/e/f'}
+    os:run(mycmd2, {CONFIG=something, USERNAME=somethingElse})
+
+or should it be 
+
+    os:run {mycmd2, CONFIG=something, USERNAME=somethingElse}
+
+Also have a "start": run, background, return:
+
+    os:start('vmt_cpp.sln') -- will open Visual Studio if installed
