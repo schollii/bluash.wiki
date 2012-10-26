@@ -75,7 +75,13 @@ Procedures are straightforward:
        return answer
     end
 
-Doing help(something) will look for the __doc member of something and print it, if it exists. Doing vars(something) will print the items of the table (same as old foreach(table, print)).
+Doing help(something) will look for the __doc member of something and print it, if it exists. 
+
+    help(os)       -- help on 'os': will print the different methods and commands
+    help(os.dir)   -- help on 'dir' cmd: will print __doc if exists, otherwise output from "dir /?"
+    help(yourCmd)  -- help on 'yourCmd'; assumes on path, will output __doc if exists, otherwise "yourCmd /?" or "yourCmd /h"
+
+Doing vars(something) will print the items of the table (same as old foreach(table, print)).
 
 # Looping (Iteration)
 
@@ -238,3 +244,52 @@ A file is an object:
     destdir = fs.Path(dir1, dir2, dir3) -- now an object representing dir1\dir2\dir3
     print(destdir) -- uses tostring()
 
+# OS commands
+
+OS shell commands are in the os table; it has predefined commands:
+
+    print( os:isCmd('dir') ) -- prints true
+    print( os.dir )    -- prints 'function: ....'
+    print( os.getcwd ) -- prints 'function: ....'
+
+Note that interrogating the OS directly uses methods, to distinguish from 
+'properties' such as executables which are table entries
+
+If it doesn't know the command, it will assume it is an executable
+so it will create an entry in 'os' table:
+
+    print( os:isCmd('yourCmd') ) -- prints false
+    yourCmd = os.yourCmd 
+    print( yourCmd ) -- prints 'function: ....'
+
+Such "sweetener" is not always desirable, so it can be turned off:
+
+    os:setNewCmdOnDemand(false)
+
+
+Commmands are objects: os.Cmd. It can be anything that can be run by a shell; 
+
+    yb = os.Cmd ('your_batch.exe /n debug') -- 
+
+This defines a command but does not execute it. The above will eventually run correctly if your_batch is on PATH and working dir is CWD. Otherwise, easiest is to switch to table call: 
+
+    yb = os.Cmd {'your_batch.exe /n debug', path='/some/path', workDir='/some/other/path'}
+
+Use a method call to run, ignoring any stdout/err output: 
+
+    yb:run() 
+
+This blocks till run() returns; output goes to stdout, stderr too but prefixed with marker. Can run again: 
+
+    yb:run() 
+
+Note that os:run(...) is short for os.Cmd(...):run()
+
+Common need is command line args easy to create from script data; this will use 
+
+    out, err = os:run(yb)
+
+The return is the stdout and stderr of the process once it has exited
+
+    print('stdout: ' .. out)
+    print('stderr: ' .. err)
