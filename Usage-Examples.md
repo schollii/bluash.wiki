@@ -192,3 +192,49 @@ Environment variables can also be patterned:
     a,b = os.env.SOME_VAR:capture('%a, %b') -- like string.capture
 
 Could export some of the ones mentioned in http://windows7tips.com/environment-variables-windows-vista-7.html by default so vars(os.env) would show them. 
+
+EnvVar can also be un/set with un/set(), particularly useful when setting to 
+something that is not a string: set() knows how to convert it to string 
+
+    os.env.PATH:set(path)
+    os.env.SOME_DIR:unset() 
+
+PATH manipulation; 
+
+    path = os.env.PATH:split(';')
+    print( type(path) ) -- prints 'Values'
+    path:insert(yourPath)
+    path:append(yourPath)
+    path:prepend(yourPath)
+    os.env.Path = path:join(';')
+
+
+# Interact with filesystem
+
+Use the fs object: 
+
+    for ii in fs.dirs() do -- fs.dirs() defaults to cwd of current drive
+        -- do something with ii
+    end
+
+    fs.setcwd('..')
+    dDrive = fs.d
+    dDrive:setcwd('..') -- does it on drive 'd:'; every drive available
+    fs.d:goto() -- like "d:" at command line: switches to that drive
+    fs.pushcwd()
+    fs.setcwd(parentdir) -- pre-defined global
+    fs.getcwd() -- shows cwd on current drive
+    fs.popcwd() -- same as fs:setcwd( fs.dirstack:pop() )
+
+    os.env.VMT_HOME = fs.getcwd()
+
+A file is an object: 
+
+    f = fs.File('somefile.txt', 'w')
+    f:write('something')
+    f:writeline('something')
+
+    destdir = dir1 .. '\\' .. dir2 .. '\\' .. dir3 -- destdir is a plain string
+    destdir = fs.Path(dir1, dir2, dir3) -- now an object representing dir1\dir2\dir3
+    print(destdir) -- uses tostring()
+
