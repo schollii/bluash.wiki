@@ -35,7 +35,7 @@ Here are some things I have needed to do with Batch files:
 
 # Usage Examples
 
-The following pages list ideas of how Lua could provide lightweight support to make all of the above easy:
+The following pages list ideas of how Lua could provide lightweight support to make all of the above easy (Note: not everything mentioned above or below is covered in those pages yet):
 
 * [basics](wiki/Usage-Examples:-Basics): use command line arguments given to script, call "sub procedures", branch on conditions
 * [string ops](wiki/Usage-Examples:-Strings-Ops): combine character strings and numbers into other strings
