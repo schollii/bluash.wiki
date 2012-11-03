@@ -33,4 +33,14 @@ Here are some things I have needed to do with Batch files:
 1. start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
 1. call "sub procedures"
 
-See the [Usage Scenario](wiki/Usage-Scenario) page for ideas on how Lua could provide lightweight support to make all of the above easy. 
+# Usage Examples
+
+The following pages list ideas of how Lua could provide lightweight support to make all of the above easy:
+
+* [basics](wiki/Usage-Examples:-Basics): use command line arguments given to script, call "sub procedures", branch on conditions
+* [string ops](wiki/Usage-Examples:-Strings-Ops): combine character strings and numbers into other strings
+* [iterations](wiki/Usage-Examples:-Iteration,-Looping): loop over lists of files, extension types, folders, etc
+* [env vars](wiki/Usage-Examples:-Environment-Vars): read and write environment variables
+* [filesystem](wiki/Usage-Examples:-File-System): various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
+* [OS commands](wiki/Usage-Examples:-OS-Commands): start and stop processes, branch based on exit code of process
+* [Piping](wiki/Usage-Examples:-Piping): capture and parse their output, send them input created in script,
