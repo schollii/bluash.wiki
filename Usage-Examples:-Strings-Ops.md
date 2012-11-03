@@ -1,3 +1,5 @@
+These usage examples focus on producing strings and parsing strings into variables. 
+ 
 # String substitutions
 
 String substitutions are essential, must have easy way to put data into 
