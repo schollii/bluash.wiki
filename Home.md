@@ -20,7 +20,7 @@ Before deciding to develop bluash, I looked at varoius other options:
   * but none of the standalone distributions are maintained, they are out of date and way behind the current bash development
   * and environments like cygwin or msys have much too large footprint, just want one easy-to-install to install package
 * Luash and Grunt: 
-  *both open-source "shells" that appear incomplete and unmaintained
+  * both open-source "shells" that appear incomplete and unmaintained
 
 Lua has a small footprint, is easy to install, exists on main platforms, and has an easy syntax (although not quite as nice as Python's!).
 
