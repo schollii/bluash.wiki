@@ -19,19 +19,23 @@ Before deciding to develop bluash, I looked at varoius other options:
   * the most popular shell on Linux is available on Windows
   * but none of the standalone distributions are maintained, they are out of date and way behind the current bash development
   * and environments like cygwin or msys have much too large footprint, just want one easy-to-install to install package
+* Luash and Grunt: both open-source "shells" that appear incomplete and unmaintained. 
 
-Lua has a small footprint, is easy to install, exists on many platforms, and has an easy syntax (although not as nice as Python's).
+Lua has a small footprint, is easy to install, exists on main platforms, and has an easy syntax (although not quite as nice as Python's!).
 
 Here are some things I have needed to do with Batch files: 
 
+1. branch on conditions, call "sub procedures", loop over lists (filenames, etc)
 1. use command line arguments given to script
-1. read and write environment variables
-1. combine character strings and numbers into other strings 
-1. branch on conditions
-1. loop over lists of files, extension types, folders, etc
-1. various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
+1. read and modify environment variables
+1. combine character strings and numbers into other strings, parse strings to variables
+1. filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
 1. start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
-1. call "sub procedures"
+1. history of commands, help for most commands
+
+Bluash might eventually provide a full shell (where the command line has command completion, and commands can be re-used). But it is first and foremost an easy way to perform command-level tasks in the operating system, without having to fight with Windows Batch scripting or make the huge jump to Windows-Only PowerShell. 
+
+Other than the OS commands that are platform specific, bluash should work on Windows or Linux (or any other OS that has command shell and Lua): same language syntax. Though with bash on Linux, who would need something like bluash on Linux? Maybe those who needed a scripting engine on Windows first, and only after discovered a need to use same scripts on Linux (with only small command adapters). 
 
 # Usage Examples
 
