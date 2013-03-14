@@ -15,6 +15,8 @@ Main components:
 * helper functions to loop over arrays and dicts (maps)
 
 
+Detailed design:
+* [string templating](wiki/design-strings)
 
 
 
