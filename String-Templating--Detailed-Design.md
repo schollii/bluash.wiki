@@ -1,3 +1,5 @@
+Pseudo code: 
+
     string.formatx(format, table):
         items = Format.GetItems(format)
         return foreachi(items, new.Format.Converter(table))
