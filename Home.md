@@ -1,4 +1,4 @@
-Welcome to bluash (pron. Blue Ash)! This is a very small Open Source project to develop a simple Lua-based shell scriping module that can be used instead of Windows Batch scripting. I.e., a Lua module that will provide various Lua "classes", functions and globals that will make it really easy to do what is so excruciatingly painful and annoying in Batch scripting. 
+Welcome to bluash (pron. Blue Ash)! This is a small Open Source project aimed at developing a simple Lua-based shell scriping module that can be used instead of Windows Batch scripting. I.e., a Lua module that will provide various Lua "classes", functions and globals that will make it really easy to do what is so excruciatingly painful and annoying in Batch scripting. 
 
 Before deciding to develop bluash, I looked at various other options:
 
@@ -22,7 +22,16 @@ Before deciding to develop bluash, I looked at various other options:
 * Luash and Grunt: 
   * both open-source "shells" that appear incomplete and unmaintained.
 
-Lua has a small footprint, is easy to install, exists on main platforms, has an easy syntax (although not quite as nice as Python's!), easily extended with c/C++ so any standard C++ lib can be used to extend stock Lua installation, has .NET module, and is cross-platform.
+Why use Lua for shell scripting? Lua
+
+* Has a small memory footprint
+* Has a small disk footprint: not "batteries included" like Python, but has enough to get you started
+* Is easy to install on Windows and Linux platforms
+* Has an easy syntax
+* Supports powerful concepts of objects, dynamic typing, duck typing, functional programming, coroutines
+* Is easily extended with C/C++ so any standard C++ lib can be used to extend stock Lua installation
+* Has .NET integration module (which might come in handy)
+* Is fun to program in
 
 Here are some things I have needed to do with Batch files: 
 
@@ -30,27 +39,15 @@ Here are some things I have needed to do with Batch files:
 1. use command line arguments given to script
 1. read and modify environment variables
 1. combine character strings and numbers into other strings, parse strings to variables
-1. filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
+1. copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
 1. start and stop processes, capture and parse their output, send them input created in script, branch based on exit code of process
-1. history of commands, help for most commands
+1. get history of commands issued (as you can in bash)
+1. get help on most commands (as you can in Python)
 
-Bluash might eventually provide a full shell (where the command line has command completion, and commands can be re-used). But it is first and foremost an easy way to perform command-level tasks in the operating system, without having to fight with Windows Batch scripting, quoting and escaping, or make the huge jump to Windows-Only PowerShell. 
+Bluash might eventually provide a full shell (where the command line has command completion, and commands can be re-used). But it is first and foremost an easy way to perform command-level tasks in the operating system, without having to fight with Windows Batch scripting, quoting and escaping, or invest a significant amount of time learning a platform specific language like PowerShell. Could it ever be a replacement for bash or PowerShell? Certainly not, but for many developers it will probably be sufficient. 
 
-Other than the OS commands that are platform specific, bluash should work on Windows or Linux (or any other OS that has command shell and Lua): same language syntax. Though with bash, who would need something like bluash on Linux? Maybe for cross-platform scripting? 
+With the above tasks as a primary goal, are there any significant limitations of Lua that will have to be overcome: only one right now, namely the lack of a "setenv" function to set environment variables. 
 
-# Usage Examples
+Other than OS commands that are platform specific, bluash should work on Windows or Linux (or any other OS that has command shell and Lua): same language syntax (although with bash, who would need something like bluash on Linux? Maybe for cross-platform scripting?)
 
-The following pages list ideas of how Lua could provide lightweight support to make all of the above easy (Note: not everything mentioned above or below is covered in those pages yet):
-
-* [basics](wiki/Usage-Examples:-Basics): use command line arguments given to script, call "sub procedures", branch on conditions
-* [string ops](wiki/Usage-Examples:-Strings-Ops): combine character strings and numbers into other strings
-* [iterations](wiki/Usage-Examples:-Iteration,-Looping): loop over lists of files, extension types, folders, etc
-* [env vars](wiki/Usage-Examples:-Environment-Vars): read and write environment variables
-* [filesystem](wiki/Usage-Examples:-File-System): various filesystem operations like copy or move files, list files in a folder, walk filesystem, find all files that satisfy some condition on filename or content, etc
-* [OS commands](wiki/Usage-Examples:-OS-Commands): start and stop processes, branch based on exit code of process
-* [Piping](wiki/Usage-Examples:-Piping): capture and parse their output, send them input created in script
-
-# Basic design
-
-Some basic design ideas: 
-* [basic design](wiki/Basic-design)
+[Examples of shell scripting operations](wiki/Usage-by-Example) are the starting point for specification and design of bluash. Some [detailed design](wiki/Basic-design) ideas are available too. 
