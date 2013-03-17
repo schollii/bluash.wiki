@@ -1,6 +1,6 @@
 The following pages illustrate how bluash could be used for various shell scripting tasks (once it is implemented!):
 
-* [basics](http://github.com/schollii/bluash/wiki/Usage-Examples:-Basics): use command line arguments given to script, call "sub procedures", branch on conditions
+* [basics](String-Templating--Detailed-Design): use command line arguments given to script, call "sub procedures", branch on conditions
 * [string ops](http://github.com/schollii/bluash/wiki//Usage-Examples:-Strings-Ops): combine character strings and numbers into other strings
 * [iterations](http://github.com/schollii/bluash/wiki/Usage-Examples:-Iteration,-Looping): loop over lists of files, extension types, folders, etc
 * [env vars](http://github.com/schollii/bluash/wiki/Usage-Examples:-Environment-Vars): read and write environment variables
