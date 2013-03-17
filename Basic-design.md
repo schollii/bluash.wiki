@@ -16,6 +16,6 @@ Main components:
 
 
 Detailed design:
-* [string templating](wiki/String-Templating--Detailed-Design)
+* [string templating](String-Templating--Detailed-Design)
 
 
