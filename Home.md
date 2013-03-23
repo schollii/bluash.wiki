@@ -1,1 +1,1 @@
-Welcome to bluash (pron. Blue Ash)! The documentation is written in Markdown format and stored as part of the repository. Github renders the docs online, follow [this link](Readme.md) to the top level doc file. 
+Welcome to bluash (pron. Blue Ash)! The documentation is written in Markdown format and stored as part of the repository. Github renders the docs online, follow [this link](blob/master/Readme.md) to the top level doc file. 
